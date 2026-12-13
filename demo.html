@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LocaleCrash • Button lab</title>
+<style>
+*{box-sizing:border-box}
+body{background:#10171b;color:#f7f5ec;font:17px system-ui;margin:0;padding:5vw}
+main{max-width:960px;margin:auto}
+header,section,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,small,footer{font:600 14px monospace;letter-spacing:.05em;color:#a7eac7}
+header{border-bottom:1px solid #425259;padding-bottom:22px}
+h1{font-size:clamp(32px,5vw,56px);letter-spacing:-.05em;margin:30px 0}
+input{accent-color:#a7eac7}
+#label{background:transparent;color:white;border:1px solid #637379;border-radius:8px;padding:14px;font:inherit;width:100%;margin:8px 0 22px}
+article{background:#1c282f;border-radius:14px;flex:1;min-width:min(270px,100%);padding:22px}
+.preview{height:110px;display:grid;place-items:center}
+.sample{background:#a7eac7;color:#10171b;font-weight:700;white-space:nowrap;text-align:center;overflow:hidden;padding:13px 12px;border-radius:7px}
+p{margin:0;color:#a7eac7;font:15px monospace}
+.bad p{color:#ff997d}
+.bad .sample{background:#ff997d}
+footer{margin:24px 0}
+</style>
+<main>
+<header><b>◩ LOCALECRASH</b><span>01 / BUTTON LAB</span></header>
+<h1>Will your button still fit?</h1>
+<label>Button text<input id="label" value="Continue to checkout" maxlength="160"></label>
+<section>
+<article><small>ORIGINAL</small><div class="preview"><div class="sample"></div></div><p></p></article>
+<article><small>EXPANDED</small><div class="preview"><div class="sample"></div></div><p></p></article>
+<article><small>RTL STRESS</small><div class="preview"><div class="sample" dir="rtl"></div></div><p></p></article>
+</section>
+<footer><label>Button width <input id="width" type="range" min="90" max="230" value="210"> <output></output></label> <span>Offline • No uploads</span></footer>
+</main>
+<script src="core.js"></script>
+<script>
+const slider = document.querySelector('#width')
+const field = document.querySelector('#label')
+function update() {
+  document.querySelector('output').value = slider.value + 'px'
+  document.querySelectorAll('article').forEach((card,i) => {
+    const sample = card.querySelector('.sample')
+    sample.textContent = i ? pseudo(field.value, i === 1 ? 'long' : 'rtl') : field.value
+    sample.title = sample.textContent
+    sample.style.width = Math.min(+slider.value,card.querySelector('.preview').clientWidth) + 'px'
+    const delta = sample.scrollWidth - sample.clientWidth
+    card.classList.toggle('bad',delta > 0)
+    card.querySelector('p').textContent = delta ? 'Clipped by ' + delta + 'px' : 'Fits'
+  })
+}
+window.oninput = window.onresize = update
+update()
+</script>
+</html>
+

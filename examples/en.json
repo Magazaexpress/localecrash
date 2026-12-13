@@ -1,0 +1,8 @@
+{
+  "cart": {
+    "title": "Your cart",
+    "greeting": "Welcome, {{name}}",
+    "pay": "Pay {amount}",
+    "remove": "Remove item"
+  }
+}

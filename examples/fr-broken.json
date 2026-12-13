@@ -1,0 +1,7 @@
+{
+  "cart": {
+    "title": "Panier",
+    "greeting": "Bienvenue, {{nom}}",
+    "pay": "Payer {amount}"
+  }
+}

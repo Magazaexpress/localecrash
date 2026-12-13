@@ -1,0 +1,10 @@
+{
+  "name": "localecrash",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stress-test translated interfaces and compare JSON catalogs offline",
+  "license": "MIT",
+  "bin": {"localecrash": "./cli.js"},
+  "scripts": {"test": "node --test"},
+  "engines": {"node": ">=18"}
+}
